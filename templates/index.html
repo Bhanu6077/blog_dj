@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HanuAi Blogs</title>
+</head>
+<body>
+
+<h1>HanuAi Blogs</h1>
+
+<form id="blogForm" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <input type="text" name="title" placeholder="Enter title"><br><br>
+
+    <textarea name="description" placeholder="Enter description"></textarea><br><br>
+
+    <input type="file" name="hero"><br><br>
+
+    <button type="button" onclick="submitForm('pdf')">Export PDF</button>
+    <button type="button" onclick="submitForm('docx')">Export DOCX</button>
+
+</form>
+
+<script>
+function submitForm(type) {
+    const form = document.getElementById("blogForm");
+    const formData = new FormData(form);
+
+    fetch(type === "pdf" ? "/export-pdf/" : "/export-docx/", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.text())
+    .then(data => alert(data))
+    .catch(err => console.error(err));
+}
+</script>
+
+</body>
+</html>
